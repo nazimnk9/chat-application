@@ -232,7 +232,7 @@ const LandingPage: React.FC = () => {
                   ) : (
                     <>
                       <span className="btn-text-desktop">Try Live Send</span>
-                      <span className="btn-text-mobile">Send</span>
+                      <span className="btn-text-mobile">Try Live Send</span>
                     </>
                   )}
                 </button>
