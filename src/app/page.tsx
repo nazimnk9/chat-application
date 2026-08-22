@@ -224,7 +224,17 @@ const LandingPage: React.FC = () => {
                   onClick={runSimulation}
                   disabled={isSimTyping}
                 >
-                  {isSimTyping ? 'Simulating...' : 'Try Live Send'}
+                  {isSimTyping ? (
+                    <>
+                      <span className="btn-text-desktop">Simulating...</span>
+                      <span className="btn-text-mobile">Wait...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="btn-text-desktop">Try Live Send</span>
+                      <span className="btn-text-mobile">Send</span>
+                    </>
+                  )}
                 </button>
               </div>
             </div>
@@ -502,6 +512,30 @@ const LandingPage: React.FC = () => {
           overflow: hidden;
           box-shadow: 0 20px 40px rgba(0,0,0,0.4);
           background: rgba(10, 14, 23, 0.65);
+        }
+
+        .avatar {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          background: var(--primary-gradient);
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: 0.85rem;
+          box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+          flex-shrink: 0;
+        }
+
+        .btn-text-mobile {
+          display: none;
+        }
+
+        .btn-text-desktop {
+          display: inline;
         }
 
         .showcase-header {
@@ -850,6 +884,60 @@ const LandingPage: React.FC = () => {
 
           .tech-container {
             grid-template-columns: 1fr;
+          }
+
+          .showcase-card {
+            height: 400px;
+            border-radius: 16px;
+          }
+          
+          .showcase-header {
+            padding: 0.75rem 1rem;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.75rem;
+          }
+          
+          .showcase-chat-info {
+            justify-content: center;
+          }
+          
+          .showcase-toggle {
+            justify-content: center;
+            width: 100%;
+          }
+          
+          .toggle-btn {
+            flex: 1;
+            text-align: center;
+            padding: 0.35rem 0.5rem;
+          }
+
+          .showcase-viewport {
+            padding: 0.85rem;
+            gap: 0.6rem;
+          }
+
+          .showcase-footer {
+            padding: 0.6rem 0.75rem;
+          }
+
+          .showcase-input {
+            padding: 0.45rem 0.6rem;
+            font-size: 0.75rem;
+          }
+
+          .showcase-send {
+            padding: 0.45rem 0.75rem !important;
+            font-size: 0.75rem !important;
+          }
+
+          .btn-text-desktop {
+            display: none;
+          }
+
+          .btn-text-mobile {
+            display: inline;
           }
         }
       `}</style>
